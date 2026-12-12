@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>녹는점 — 성수동 젤라또</title>
-<link rel="stylesheet" href="file:///opt/data/carousel/design/fonts.css">
+<link rel="stylesheet" href="../../fonts.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #121114; }
@@ -390,5 +390,13 @@
  <a href="https://www.instagram.com/reel/DgyxJWyo5y7/" target="_blank" rel="noopener" style="background:#FF6B1A;color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-weight:700;white-space:nowrap">프롬프트 받기 →</a>
  <button onclick="this.parentNode.remove()" aria-label="닫기" style="background:none;border:0;color:#FFF7EE;opacity:.6;font-size:18px;cursor:pointer">×</button>
 </div>
+
+<script>/* 딸깍 도감: 링크가 없는 메뉴 글자 → 같은 이름이 나오는 구역으로 이동 */
+(function(){var items=document.querySelectorAll('nav li,nav a,header li,header a,.nav li,.menu li');
+function norm(t){return (t||'').replace(/\s+/g,'').trim()}
+function find(t){var best=null;document.querySelectorAll('section,[id],h1,h2,h3,.tag,.label,dt,span').forEach(function(e){if(best||e.closest('nav,header,#dkb'))return;if(norm(e.innerText).indexOf(t)>-1&&norm(e.innerText).length<t.length+40)best=e});return best&&(best.closest('section')||best)}
+items.forEach(function(el){var h=el.getAttribute('href');if(el.tagName==='A'&&h&&h!=='#')return;if(el.querySelector('a[href]:not([href="#"])'))return;var t=norm(el.innerText);if(!t)return;var SYN={'오시는길':['찾아오는길','위치','지도','주소'],'위치':['찾아오는길','오시는길','지도','주소'],'메뉴':['시그니처','메뉴판','오늘의맛'],'소개':['이야기','스토리','about'],'예약':['예약','문의','오시는길'],'문의':['문의','연락','전화']};
+var tg=find(t);(SYN[t]||[]).forEach(function(x){if(!tg)tg=find(x)});if(!tg)return;el.style.cursor='pointer';el.addEventListener('click',function(ev){ev.preventDefault();window.scrollTo({top:tg.getBoundingClientRect().top+window.scrollY,behavior:'smooth'})})})})();
+</script>
 </body>
 </html>
