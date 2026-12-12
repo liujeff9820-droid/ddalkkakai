@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>녹는점 — 성수동 젤라또</title>
+<link rel="stylesheet" href="file:///opt/data/carousel/design/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #121114; }
+  body {
+    font-family: "Pretendard", sans-serif;
+    color: #f6efe4;
+    font-size: 24px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    word-break: keep-all;
+  }
+
+  /* ---------- 공통 화면 ---------- */
+  .screen {
+    position: relative;
+    min-height: 900px;
+    height: 100vh;
+    max-height: 1100px;
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+    overflow: hidden;
+  }
+  .screen.flip { flex-direction: row-reverse; }
+
+  .copy { position: relative; z-index: 3; flex: 1 1 54%; }
+  .visual {
+    position: relative; z-index: 2;
+    flex: 0 0 46%;
+    height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .visual img {
+    height: 96%;
+    max-height: 980px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 62%, transparent 100%);
+    animation: floatIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 24px; font-weight: 700; letter-spacing: .08em;
+    padding: 10px 22px; border-radius: 999px;
+    border: 2px solid currentColor;
+    margin-bottom: 18px;
+  }
+  .giant {
+    font-family: "Black Han Sans", sans-serif;
+    font-weight: 400;
+    line-height: .92;
+    letter-spacing: -.02em;
+    font-size: var(--fs, 240px);
+    margin-left: -8px;
+    animation: rise 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hand {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 56px; line-height: 1.1;
+    margin: 22px 0 18px;
+  }
+  .desc { font-size: 26px; max-width: 620px; opacity: .92; }
+  .price {
+    margin-top: 34px;
+    display: flex; align-items: baseline; gap: 18px;
+    font-size: 26px;
+  }
+  .price b {
+    font-family: "Do Hyeon", sans-serif; font-weight: 400;
+    font-size: 72px; line-height: 1;
+  }
+  .num {
+    position: absolute; z-index: 1;
+    font-family: "Gowun Batang", serif; font-weight: 700;
+    font-size: 220px; line-height: 1; opacity: .12;
+    right: 60px; bottom: 30px;
+  }
+  .flip .num { right: auto; left: 60px; }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(60px) scale(.94) rotate(-3deg); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- 첫 화면 ---------- */
+  .hero {
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, #2a292e 0%, #1b1a1e 55%, #121114 100%);
+    flex-direction: column; align-items: stretch; justify-content: center;
+    padding-top: 0;
+  }
+  .nav {
+    position: absolute; z-index: 5; top: 40px; left: 80px; right: 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 24px;
+  }
+  .nav .logo { font-family: "Black Han Sans"; font-size: 34px; letter-spacing: .02em; }
+  .nav .logo span { color: #c6dd8a; }
+  .nav ul { list-style: none; display: flex; gap: 44px; font-weight: 600; }
+  .hero-inner { display: flex; align-items: center; height: 100%; }
+  .hero .copy { flex: 1 1 58%; }
+  .hero .visual { flex: 0 0 42%; }
+  .hero .visual img {
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+  }
+  .hero .giant { --fs: 300px; color: #f6efe4; }
+  .hero .giant em { font-style: normal; color: #c6dd8a; }
+  .degree {
+    font-family: "Gowun Batang", serif; font-size: 40px; color: #c6dd8a;
+    display: block; margin-bottom: 8px;
+    animation: rise 1s .1s both;
+  }
+  .hero .lead {
+    font-family: "Gowun Batang", serif;
+    font-size: 40px; line-height: 1.45; margin-top: 36px;
+    animation: rise 1s .25s both;
+  }
+  .hero .meta { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; animation: rise 1s .35s both; }
+  .pill {
+    font-size: 24px; font-weight: 600;
+    padding: 12px 26px; border-radius: 999px;
+    background: rgba(246,239,228,.1); border: 1px solid rgba(246,239,228,.25);
+  }
+  .drip {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; z-index: 4;
+  }
+
+  /* ---------- 맛별 색 ---------- */
+  .pista { background: radial-gradient(ellipse 55% 70% at 72% 50%, #3f6e4a 0%, #315c3b 55%, #24472c 100%); color: #f3f0d4; }
+  .pista .tag, .pista .hand { color: #e4ea9c; }
+  .pista .giant { --fs: 170px; }
+
+  .straw { background: radial-gradient(ellipse 55% 70% at 28% 50%, #d6323f 0%, #bf1f2e 55%, #9c1424 100%); color: #fff1ec; }
+  .straw .tag, .straw .hand { color: #ffd4d0; }
+  .straw .giant { --fs: 400px; }
+
+  .yuja { background: radial-gradient(ellipse 55% 70% at 72% 50%, #f8ee86 0%, #f2dd3e 55%, #e8c82a 100%); color: #3a2a06; }
+  .yuja .tag, .yuja .hand { color: #8a5a00; }
+  .yuja .giant { --fs: 400px; }
+  .yuja .num { opacity: .16; }
+
+  .sesame { background: radial-gradient(ellipse 50% 65% at 28% 50%, #1b1610 0%, #0a0807 60%, #050404 100%); color: #f3e7cf; }
+  .sesame .tag, .sesame .hand { color: #f0b85a; }
+  .sesame .giant { --fs: 290px; color: #f3e7cf; text-shadow: 0 0 60px rgba(240,184,90,.25); }
+
+  /* ---------- 오늘의 맛 + 오시는 길 ---------- */
+  .last {
+    background: #121114;
+    height: auto; max-height: none;
+    padding: 60px 64px;
+    gap: 60px;
+    align-items: stretch;
+  }
+  .card {
+    position: relative; border-radius: 40px; overflow: hidden;
+    padding: 48px 50px;
+    display: flex; flex-direction: column;
+  }
+  .today {
+    flex: 0.85 1 0;
+    background: radial-gradient(ellipse 70% 60% at 62% 62%, #f3a35a 0%, #d9712f 55%, #a8481c 100%);
+    color: #2a1405;
+  }
+  .today .tag { color: #2a1405; align-self: flex-start; }
+  .card h2 {
+    font-family: "Black Han Sans", sans-serif; font-weight: 400;
+    font-size: 110px; line-height: 1; letter-spacing: -.02em;
+  }
+  .today .hand { color: #fff3e0; font-size: 60px; margin: 14px 0 0; }
+  .today .scoop { position: absolute; right: -10px; bottom: -20px; width: 430px; animation: floatIn 1.2s .15s both; }
+  .today .desc { font-size: 26px; max-width: 330px; margin-top: auto; }
+  .today .price b { color: #2a1405; }
+
+  .way {
+    flex: 1.15 1 0;
+    background: #1e1d22;
+    border: 1px solid #2f2d34;
+  }
+  .way .tag { color: #c6dd8a; align-self: flex-start; }
+  .way h2 { color: #f6efe4; font-size: 96px; }
+  .map { margin: 30px 0 26px; border-radius: 24px; overflow: hidden; flex: 1 1 auto; min-height: 220px; }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; font-size: 26px; }
+  .info dt { color: #c6dd8a; font-weight: 700; }
+
+  footer {
+    background: #0b0a0c; color: rgba(246,239,228,.6);
+    text-align: center; font-size: 22px; padding: 34px 20px;
+  }
+  footer b { font-family: "Black Han Sans"; font-weight: 400; color: #f6efe4; font-size: 28px; margin-right: 14px; }
+
+  /* ---------- 좁은 화면 ---------- */
+  @media (max-width: 1100px) {
+    .screen, .screen.flip { flex-direction: column; height: auto; max-height: none; min-height: 0; padding: 120px 40px 60px; }
+    .hero-inner { flex-direction: column; }
+    .visual { flex: none; width: 100%; height: auto; }
+    .visual img { height: auto; width: 90%; max-height: 720px; }
+    .copy { text-align: left; width: 100%; }
+    .giant { font-size: min(var(--fs), 22vw); }
+    .hero .giant { font-size: 26vw; }
+    .nav ul { display: none; }
+    .last { padding: 60px 24px; }
+    .card { padding: 44px 36px; }
+    .card h2 { font-size: 84px; }
+    .today { min-height: 640px; }
+    .num { font-size: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. 첫 화면 -->
+<section class="screen hero">
+  <nav class="nav">
+    <div class="logo">녹는<span>점</span></div>
+    <ul><li>시그니처</li><li>오늘의 맛</li><li>오시는 길</li></ul>
+  </nav>
+  <div class="hero-inner">
+    <div class="copy">
+      <span class="degree">영하 11도에서 내어 드립니다</span>
+      <h1 class="giant">녹는<em>점</em></h1>
+      <p class="lead">성수동 골목에서<br>가장 천천히 녹는 젤라또</p>
+      <div class="meta">
+        <span class="pill">매일 아침 14통만</span>
+        <span class="pill">낮 12시 ~ 밤 10시</span>
+      </div>
+    </div>
+    <div class="visual"><img src="img/hero.jpg" alt="피스타치오 젤라또 콘"></div>
+  </div>
+  <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path d="M0 90 V60 C80 60 90 20 160 20 C230 20 220 70 300 70 C360 70 380 40 440 40 C520 40 510 85 600 85 C680 85 690 30 780 30 C860 30 850 75 930 75 C1000 75 1020 45 1090 45 C1170 45 1160 80 1250 80 C1330 80 1350 50 1440 50 V90 Z" fill="#24472c"/>
+  </svg>
+</section>
+
+<!-- 2. 피스타치오 -->
+<section class="screen pista">
+  <div class="copy">
+    <span class="tag">시그니처 01</span>
+    <h2 class="giant">피스타치오</h2>
+    <p class="hand">볶은 향이 먼저, 단맛은 나중에</p>
+    <p class="desc">껍질째 낮게 볶은 피스타치오를 곱게 갈아 우유와 하룻밤 재웠어요.</p>
+    <div class="price"><b>6,500원</b><span>한 컵 · 두 가지 맛</span></div>
+  </div>
+  <div class="visual"><img src="img/pistachio.jpg" alt="피스타치오 젤라또"></div>
+  <span class="num">01</span>
+</section>
+
+<!-- 3. 딸기 -->
+<section class="screen flip straw">
+  <div class="copy">
+    <span class="tag">시그니처 02</span>
+    <h2 class="giant">딸기</h2>
+    <p class="hand">씹히는 과육이 반, 젤라또가 반</p>
+    <p class="desc">논산 농가에서 아침에 딴 딸기를 그날 바로 저어 만들어요.</p>
+    <div class="price"><b>6,000원</b><span>겨울 내내</span></div>
+  </div>
+  <div class="visual"><img src="img/strawberry.jpg" alt="딸기 젤라또"></div>
+  <span class="num">02</span>
+</section>
+
+<!-- 4. 유자 -->
+<section class="screen yuja">
+  <div class="copy">
+    <span class="tag">시그니처 03</span>
+    <h2 class="giant">유자</h2>
+    <p class="hand">입안이 환해지는 상큼함</p>
+    <p class="desc">고흥 유자를 껍질까지 졸여 우유 없이 맑게 얼린 소르베예요.</p>
+    <div class="price"><b>5,800원</b><span>우유 없는 소르베</span></div>
+  </div>
+  <div class="visual"><img src="img/yuja.jpg" alt="유자 소르베"></div>
+  <span class="num">03</span>
+</section>
+
+<!-- 5. 흑임자 -->
+<section class="screen flip sesame">
+  <div class="copy">
+    <span class="tag">시그니처 04</span>
+    <h2 class="giant">흑임자</h2>
+    <p class="hand">고소함이 오래 남는 까만 맛</p>
+    <p class="desc">세 번 볶은 검은깨를 맷돌에 갈아, 끝맛까지 진하게 남겼어요.</p>
+    <div class="price"><b>6,500원</b><span>단골이 가장 많이 고르는 맛</span></div>
+  </div>
+  <div class="visual"><img src="img/sesame.jpg" alt="흑임자 젤라또"></div>
+  <span class="num">04</span>
+</section>
+
+<!-- 6. 오늘의 맛 + 오시는 길 -->
+<section class="screen last">
+  <article class="card today">
+    <span class="tag">12월 10일 오늘의 맛</span>
+    <h2>군고구마</h2>
+    <p class="hand">화로에 구운 겨울 한 숟갈</p>
+    <p class="desc">오늘 딱 30컵만 만들었어요.</p>
+    <div class="price"><b>6,800원</b></div>
+    <svg class="scoop" viewBox="0 0 400 420" aria-hidden="true">
+      <defs>
+        <radialGradient id="sc" cx="38%" cy="32%" r="70%">
+          <stop offset="0" stop-color="#ffe3b8"/>
+          <stop offset=".45" stop-color="#f6b871"/>
+          <stop offset="1" stop-color="#c46f2c"/>
+        </radialGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e7a85e"/>
+          <stop offset="1" stop-color="#a7642a"/>
+        </linearGradient>
+        <pattern id="waffle" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="28" height="28" fill="none"/>
+          <path d="M0 0 H28 M0 0 V28" stroke="#8a4f1c" stroke-width="3" opacity=".55"/>
+        </pattern>
+      </defs>
+      <ellipse cx="200" cy="400" rx="120" ry="14" fill="#5a2a0c" opacity=".25"/>
+      <path d="M110 220 L200 410 L290 220 Z" fill="url(#cone)"/>
+      <path d="M110 220 L200 410 L290 220 Z" fill="url(#waffle)"/>
+      <circle cx="200" cy="160" r="118" fill="url(#sc)"/>
+      <path d="M84 196 C100 240 130 222 150 246 C170 270 186 236 206 250 C226 264 236 230 262 244 C286 256 304 226 318 196 Z" fill="#e89a52"/>
+      <path d="M232 244 C236 272 248 290 244 306 C240 322 226 318 226 300 C226 280 222 262 232 244 Z" fill="#f2b66e"/>
+      <ellipse cx="160" cy="112" rx="34" ry="20" fill="#fff6e6" opacity=".7" transform="rotate(-25 160 112)"/>
+      <g fill="#6b2f12">
+        <rect x="186" y="56" width="22" height="12" rx="5" transform="rotate(20 197 62)"/>
+        <rect x="246" y="96" width="18" height="10" rx="4" transform="rotate(-30 255 101)"/>
+        <rect x="132" y="150" width="20" height="11" rx="5" transform="rotate(40 142 155)"/>
+        <rect x="226" y="170" width="16" height="9" rx="4" transform="rotate(-10 234 174)"/>
+      </g>
+    </svg>
+  </article>
+
+  <article class="card way">
+    <span class="tag">찾아오는 길</span>
+    <h2>걸어서 4분</h2>
+    <div class="map">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="300" fill="#2a2930"/>
+        <g fill="#333139">
+          <rect x="20" y="20" width="150" height="90" rx="10"/>
+          <rect x="230" y="20" width="160" height="90" rx="10"/>
+          <rect x="450" y="20" width="130" height="90" rx="10"/>
+          <rect x="20" y="170" width="150" height="110" rx="10"/>
+          <rect x="450" y="170" width="130" height="110" rx="10"/>
+        </g>
+        <rect x="0" y="122" width="600" height="36" fill="#4a4852"/>
+        <rect x="186" y="0" width="30" height="300" fill="#4a4852"/>
+        <rect x="406" y="0" width="30" height="300" fill="#4a4852"/>
+        <path d="M0 140 H600" stroke="#6b6974" stroke-width="2" stroke-dasharray="14 12"/>
+        <g>
+          <circle cx="80" cy="140" r="24" fill="#c6dd8a"/>
+          <text x="80" y="148" text-anchor="middle" font-family="Black Han Sans" font-size="22" fill="#121114">역</text>
+        </g>
+        <path d="M110 140 H300 V220" stroke="#c6dd8a" stroke-width="6" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <rect x="230" y="170" width="160" height="110" rx="10" fill="#d9712f"/>
+        <g transform="translate(300 214)">
+          <path d="M0 26 C-30 -6 -24 -40 0 -40 C24 -40 30 -6 0 26 Z" fill="#f6efe4"/>
+          <circle cx="0" cy="-16" r="10" fill="#d9712f"/>
+        </g>
+        <text x="310" y="268" text-anchor="middle" font-family="Do Hyeon" font-size="24" fill="#2a1405">녹는점</text>
+      </svg>
+    </div>
+    <dl class="info">
+      <dt>주소</dt><dd>성동구 연무장7길 21, 1층</dd>
+      <dt>지하철</dt><dd>성수역 4번 출구, 빨간 벽돌집</dd>
+      <dt>전화</dt><dd>02-0000-1114</dd>
+      <dt>쉬는 날</dt><dd>매주 월요일</dd>
+    </dl>
+  </article>
+</section>
+
+<footer><b>녹는점</b>성수동 젤라또 · 천천히 녹는 맛을 만듭니다</footer>
+
+
+<!-- 딸깍 도감 띠 -->
+<div id="dkb" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;gap:10px;
+ padding:10px 14px;background:rgba(43,33,24,.94);color:#FFF7EE;font:500 14px/1.35 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+ box-shadow:0 -4px 18px rgba(0,0,0,.25)">
+ <a href="../../" style="color:#FFB27A;text-decoration:none;white-space:nowrap">← 도감</a>
+ <span style="flex:1;min-width:0">🍨 이 사이트, <b>프롬프트 하나로</b> 만들었어요 <span style="opacity:.6;font-size:12px">· 실제 가게가 아닌 예시</span></span>
+ <a href="https://www.instagram.com/reel/DgyxJWyo5y7/" target="_blank" rel="noopener" style="background:#FF6B1A;color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-weight:700;white-space:nowrap">프롬프트 받기 →</a>
+ <button onclick="this.parentNode.remove()" aria-label="닫기" style="background:none;border:0;color:#FFF7EE;opacity:.6;font-size:18px;cursor:pointer">×</button>
+</div>
+</body>
+</html>
