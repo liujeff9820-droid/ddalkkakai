@@ -21,22 +21,51 @@ h1{font:400 clamp(40px,7vw,64px)/1.05 'Do Hyeon';margin:6px 0 10px}
 .meta{display:flex;justify-content:space-between;padding:14px 16px 0;font-size:12px;color:var(--mut)}
 .tag{background:#FFEBDD;color:#c24d0c;border-radius:999px;padding:2px 9px}
 .card h2{font:400 24px/1.25 'Do Hyeon';margin:6px 16px 12px}
+.panel[hidden]{display:none}
+.tabs{display:flex;gap:8px;margin:0 0 18px} .tab{text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+.tab span{color:var(--mut);font-weight:500;font-size:13px} .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)} .tab.on span{color:#FFB27A}
+.kv{position:relative;display:block;aspect-ratio:4/5;background:#000} .kv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gate{margin:-4px 16px 12px;font-size:13px;color:var(--mut)} .gate b{color:var(--or)}
+.sub2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 16px 12px;font-size:13px}
+.rl{color:var(--or);font-weight:700;text-decoration:none} .vn{color:var(--mut);font-size:12px}
 .btns{display:flex;gap:8px;padding:0 16px 16px} .btns a{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:10px;font-weight:700;font-size:14px}
 .b1{background:var(--ink);color:#fff} .b2{background:var(--or);color:#fff}
 .soon{border:2px dashed var(--line);border-radius:20px;display:flex;align-items:center;justify-content:center;min-height:260px;color:var(--mut);text-align:center;padding:20px}
 footer{margin-top:40px;color:var(--mut);font-size:13px} footer a{color:var(--or)}
 </style></head><body><div class="wrap">
 <header><div class="logo">DDALKKAK AI</div><h1>딸깍 도감</h1>
-<p class="sub">프롬프트 하나로 만든 사이트들이에요. 눌러서 직접 써 보세요.</p></header>
-<ol class="how"><li><b>1</b> 마음에 드는 사이트의 <b>프롬프트 받기</b></li><li><b>2</b> 릴스에 댓글 <b>"딸깍"</b></li><li><b>3</b> @ddalkkak.ai_ 팔로우 → DM으로 프롬프트 도착</li></ol>
-<section class="grid">
+<p class="sub">프롬프트 하나로 만든 사이트와 AI 스킬 모음이에요. 눌러서 직접 써 보세요.</p></header>
+<nav class="tabs" role="tablist"><a href="#sites" class="tab" data-t="sites">🌐 사이트 <span>1</span></a><a href="#skills" class="tab" data-t="skills">🧠 스킬 <span>2</span></a></nav>
+<ol class="how"><li><b>1</b> 마음에 드는 카드의 <b>릴스</b>로 가기</li><li><b>2</b> 릴스에 댓글 <b>"딸깍"</b></li><li><b>3</b> @ddalkkak.ai_ 팔로우 → DM으로 프롬프트 도착</li></ol>
+<section class="grid panel" id="sites">
   <article class="card">
    <a class="pv" href="s/gelato-seongsu/"><video src="p/gelato-seongsu.mp4" poster="p/gelato-seongsu.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="open">눌러서 직접 써 보기 ↗</span></a>
    <div class="meta"><span class="tag">가게 홈페이지</span><span class="no">#01</span></div>
    <h2>🍨 녹는점 — 성수동 젤라또</h2>
+   <div class="sub2"><a class="rl" href="https://www.instagram.com/reel/DgyxJWyo5y7/" target="_blank" rel="noopener">▶ 릴스 보기</a><span class="vn">실제 가게가 아닌 가상 예시</span></div>
    <div class="btns"><a class="b1" href="s/gelato-seongsu/">사이트 열기</a><a class="b2" href="https://www.instagram.com/reel/DgyxJWyo5y7/" target="_blank" rel="noopener">프롬프트 받기</a></div>
   </article>
   <div class="soon">새 사이트가 계속 올라와요<br>🍦 다음 편은 인스타에서 먼저</div>
 </section>
-<footer>모든 가게·브랜드는 실제가 아닌 예시예요 · 사진은 Higgsfield로 만들었어요 · <a href="https://www.instagram.com/ddalkkak.ai_/" target="_blank" rel="noopener">@ddalkkak.ai_</a></footer>
+<section class="grid panel" id="skills">
+  <article class="card sk">
+   <a class="kv" href="https://www.instagram.com/reel/Dgzje_kyRE1/" target="_blank" rel="noopener"><img src="k/r291-1211.jpg" alt="피클, 시키기 전에 먼저 챙기는 AI 비서 릴스 표지" loading="lazy"><span class="open">▶ 릴스로 보기</span></a>
+   <div class="meta"><span class="tag">피클</span><span class="no">#02</span></div>
+   <h2>🧠 피클, 시키기 전에 먼저 챙기는 AI 비서</h2>
+   <p class="gate">프롬프트는 릴스 댓글에 <b>"딸깍"</b> → 팔로우 → <b>DM</b>으로 받아요</p>
+   <div class="btns"><a class="b2" href="https://www.instagram.com/reel/Dgzje_kyRE1/" target="_blank" rel="noopener">▶ 릴스 보기</a></div>
+  </article>
+  <article class="card sk">
+   <a class="kv" href="https://www.instagram.com/reel/Dgw-F-6oGWz/" target="_blank" rel="noopener"><img src="k/r1121-1209.jpg" alt="클로드 첫날 세팅 5단계 릴스 표지" loading="lazy"><span class="open">▶ 릴스로 보기</span></a>
+   <div class="meta"><span class="tag">클로드</span><span class="no">#01</span></div>
+   <h2>🧠 클로드 첫날 세팅 5단계</h2>
+   <p class="gate">프롬프트는 릴스 댓글에 <b>"딸깍"</b> → 팔로우 → <b>DM</b>으로 받아요</p>
+   <div class="btns"><a class="b2" href="https://www.instagram.com/reel/Dgw-F-6oGWz/" target="_blank" rel="noopener">▶ 릴스 보기</a></div>
+  </article>
+  <div class="soon">새 스킬이 계속 올라와요<br>🧠 다음 편은 인스타에서 먼저</div>
+</section>
+<script>(function(){var tabs=document.querySelectorAll('.tab');function show(){var t=(location.hash||'#sites').slice(1);if(t!=='skills')t='sites';
+document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==t});tabs.forEach(function(a){a.classList.toggle('on',a.dataset.t===t);a.setAttribute('aria-selected',a.dataset.t===t)})}
+tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);show()})});window.addEventListener('hashchange',show);show()})();</script>
+<footer>사이트 탭의 가게·브랜드는 실제가 아닌 가상 예시예요 · 사진은 Higgsfield로 만들었어요 · <a href="https://www.instagram.com/ddalkkak.ai_/" target="_blank" rel="noopener">@ddalkkak.ai_</a></footer>
 </div></body></html>
